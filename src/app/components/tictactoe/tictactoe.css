@@ -1,0 +1,19 @@
+board {
+  display: flex;
+  flex-direction: column;
+  width: 180px;
+  margin-bottom: 10px;
+}
+.row {
+  display: flex;
+}
+.cell {
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  margin: 2px;
+}
+.winner {
+  font-size: 18px;
+  margin: 10px 0;
+}

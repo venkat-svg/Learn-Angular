@@ -1,0 +1,41 @@
+<p>template-form works!</p>
+
+<h3 class="text-center">Template Form</h3>
+
+<div class="border border-3 rounded-3 col-sm-4 offset-4 p-2 m-2 ">
+    <form #myForm="ngForm" (submit)="submitMyForm(myForm)">
+        <p>
+            FirstName: <input name="firstName" #firstName='ngModel' [(ngModel)]="user.firstName" required minlength="5">
+            @if (firstName.hasError('required')) {
+                <span class="text-danger">FirstName is required field</span>
+            }
+            @if (firstName.hasError('minlength')) {
+                <span class="text-danger">FirstName need min 5 char length</span>
+            }
+        </p>
+        <p>
+            lastName: <input name="lastName" #lastName='ngModel' ngModel [(ngModel)]="user.lastName">
+        </p>
+        <p>
+            Email: <input name="email" #email='ngModel' ngModel [(ngModel)]="user.email">
+        </p>
+        <div ngModelGroup="address" [(ngModel)]="user.address">
+            <p>
+                city: <input name="city" ngModel [(ngModel)]="user.address.city">
+            </p>
+            <p>
+                state: <input name="state" ngModel [(ngModel)]="user.address.state">
+            </p>
+            <p>
+                Pincode: <input name="Pincode" ngModel [(ngModel)]="user.address.Pincode">
+            </p>
+        </div>
+        <input class="mx-1 btn btn-success" type="submit" [disabled]="myForm.invalid" value="Submit">
+        <input class="mx-1 btn btn-danger" type="reset" value="Reset">
+    </form>
+    <hr>
+    <pre>
+        {{myForm.value | json }}
+
+    </pre>
+</div>

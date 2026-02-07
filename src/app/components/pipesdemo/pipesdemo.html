@@ -1,0 +1,107 @@
+<h3 class="text-center">Let's Learn Angular Pipes</h3>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>uppercase , lowercase & titlecase pipes:</h5>
+  <div>userName without pipe: {{ userName }}</div>
+  <div>userName with uppercase: {{ userName | uppercase }}</div>
+  <div>userName with lowercase: {{ userName | lowercase }}</div>
+  <div>userName with titlecase: {{ userName | titlecase }}</div>
+  <div>
+    <input [(ngModel)]="userName" />
+  </div>
+  <button (click)="testFun()">click me</button>
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>Currency pipe:</h5>
+  <div>Salary: {{ mySal }}</div>
+  <div>Salary: {{ mySal | currency }}</div>
+  <div>Salary: {{ mySal | currency : 'INR' }}</div>
+  <div>Salary: {{ mySal | currency : '&euro;' }}</div>
+  <div>Salary: {{ mySal | currency : '&#165;' }}</div>
+  <!-- input | pipeName : arguement1 : arguement2 -->
+  <div>Salary: {{ mySal | currency : 'USD' : 'code' }}</div>
+  <div>Salary: {{ mySal | currency : 'USD' : 'symbol' }}</div>
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>Date pipe:</h5>
+  <div>{{ dateObj | date }}</div>
+  <div>{{ dateObj | date :'short'}}</div> <!-- Short Date + Short Time -->
+  <div>{{ dateObj | date :'medium'}}</div> <!-- medium Date + medium Time -->
+  <div>{{ dateObj | date :'long'}}</div> <!-- long Date + long Time -->
+  <div>{{ dateObj | date :'full'}}</div> <!-- full Date + full Time -->
+  ==================
+  <div>{{ dateObj | date : 'shortDate' }}</div>
+  <div>{{ dateObj | date : 'mediumDate' }}</div>
+  <div>{{ dateObj | date : 'longDate' }}</div>
+  <div>{{ dateObj | date : 'fullDate' }}</div>
+  =================
+  <div>{{ dateObj | date : 'shortTime' }}</div>
+  <div>{{ dateObj | date : 'mediumTime' }}</div>
+  <div>{{ dateObj | date : 'longTime' }}</div>
+  <div>{{ dateObj | date : 'fullTime' }}</div>
+  ==============
+  <div>{{ dateObj | date : 'dd-MMM-yyyy' }}</div>
+  <div>{{ dateObj | date : 'HH:mm' }}</div>
+  <div>{{ dateObj | date: "fullTime":"UTC" }}</div>
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>Number & percent Pipe:</h5>
+  <div>{{ 12.111222333 | number: "3.2-5" }}</div>
+  <div>{{ 12.1 | number: "3.2-5" }}</div>
+  <div>{{ 0.5 | number:'3.2-5' }}</div>
+  ------
+  <div>{{ 0.5 | percent }}</div>
+  <div>{{ 0.75 | percent }}</div>
+  <div>{{ 0.04 | percent }}</div>
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>json Pipe:</h5>
+  <div>user: {{user}}</div>
+  <div>user: {{ user | json }}</div>
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>key-value Pipe:</h5>
+  @for (entry of user | keyvalue; track $index) {
+  <div>{{entry.key}} === {{entry.value}}</div>
+  }
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>Slice Pipe:</h5>
+  <div>cars: {{ cars }}</div>
+  <div>{{'Angular is a Framework' | slice : 0 : 7}}</div>
+  <div>{{'Angular is a Framework' | slice : 0 : -4}}</div>
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>Async Pipe:</h5>
+  <!-- <div>Num: {{ num | async }}</div>
+  <div>Time: {{ time | async }}</div> -->
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>Custom Pipe (Ordinal):</h5>
+  <div>
+    <input type="number" [(ngModel)]="myNum" />
+    <div>user: <input [(ngModel)]="userName" /></div>
+    <div>Entered Number: {{ myNum }}</div>
+    <div>Ordinal Number: {{ myNum | ordinal }}</div>
+  </div>
+</div>
+
+<div class="border border-3 rounded-3 m-3 p-3">
+  <h5>Pure vs Impure Pipe:</h5>
+  <div>
+    Add a new Num:
+    <input #newNum />
+    <button class="btn btn-primary mx-2" (click)="arr.push(+newNum.value)">Add</button>
+  </div>
+  @for (ele of arr | mySort; track $index) {
+    <b>{{ele}} &nbsp;</b>
+  }
+</div>

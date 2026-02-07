@@ -1,0 +1,215 @@
+<h3 class="text-center">Let's Learn Directives</h3>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <pre>
+  1. Structural Directives :
+     Directive which changes the layout/structure of the DOM.
+
+  2. Attribute Directives : ([ngStyle],[ngClass])
+     Directive which changes behaviour/appearance of the DOM element.
+  </pre>
+</div>
+
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>use of let:</h4>
+  @let greeting = 'Hello, ' + user.firstName;
+  @let fullName = `${user.firstName} ${user.lastName}`;
+
+  <div>{{greeting}}</div>
+  <div>{{fullName}}</div>
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>if-else Before angular 17</h4>
+  <input type="number" [(ngModel)]="num">
+
+  <div *ngIf="num%2 == 0;else oddBlock">
+    {{num}} is Even Number
+  </div>
+  <ng-template #oddBlock>
+    <div>{{num}} is Odd Number</div>
+  </ng-template>
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>if-else After angular 17</h4>
+  <input type="number" [(ngModel)]="num">
+
+  @if(num%2 == 0){
+  <div>{{num}} is Even Number</div>
+  }@else {
+  <div>{{num}} is Odd Number</div>
+  }
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>if vs hidden</h4>
+  <input type="number" [(ngModel)]="num">
+  <br />
+
+  Using If::
+  @if(num%2 == 0){
+  <div>{{num}} is Even Number</div>
+  }@else {
+  <div>{{num}} is Odd Number</div>
+  }
+
+  Using hidden::
+  <div [hidden]="num%2!=0">{{num}} is Even Number</div>
+  <div [hidden]="num%2==0">{{num}} is Odd Number</div>
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>Switch Case::</h4>
+  <input type="number" [(ngModel)]="num">
+  @switch (num) {
+  @case (1) { <h3>Monday</h3> }
+  @case (2) { <h3>Tuesday</h3> }
+  @case (3) { <h3>Wednesday</h3> }
+  @case (4) { <h3>Thursday</h3> }
+  @case (5) { <h3>Friday</h3> }
+  @case (6) { <h3>Saturday</h3> }
+  @case (7) { <h3>Sunday</h3> }
+  @default { <h3>Not a Valid number</h3> }
+  }
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>Car List::</h4>
+  <ul>
+    @for (car of cars; track $index) {
+    <li>{{car}}</li>
+    }@empty {
+    <div>No Item</div>
+    }
+  </ul>
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>Car Dropdown::</h4>
+  <select [(ngModel)]="selectedCar">
+    @for (car of cars; track $index) {
+    <option>{{car}}</option>
+    }@empty {
+    <div>No Item</div>
+    }
+  </select>
+  <h4>Selected Car: {{selectedCar}}</h4>
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>Local variables inside For Loop::</h4>
+
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Sl #</th>
+        <th>eId</th>
+        <th>name</th>
+        <th>salary</th>
+        <th>gender</th>
+        <th>isFirst?</th>
+        <th>isLast?</th>
+        <th>isEven?</th>
+        <th>isOdd?</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (emp of employees; track emp.eId) {
+      <tr>
+        <td>{{ $index+1 }}</td>
+        <td>{{emp.eId}}</td>
+        <td>{{emp.name}}</td>
+        <td>{{emp.sal}}</td>
+        <td>{{emp.gender}}</td>
+        <td>{{$first}}</td>
+        <td>{{$last}}</td>
+        <td>{{$even}}</td>
+        <td>{{$odd}}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>ngStyle is used to apply some style conditionally</h4>
+  <input type="number" [(ngModel)]="num">
+  <div [style.color]="num%2==0?'green':'red'">Apply Green/Red color conditionally</div>
+  <div [style.fontSize.px]="num%2==0?'24':'16'">Apply 24/16px font size conditionally</div>
+  <div [ngStyle]=" num%2==0 ? myStyle1 : myStyle2 ">use ngStyle to apply multiple css property conditionally</div>
+  <div [ngStyle]="myFunction1()">use ngStyle to apply multiple css property conditionally</div>
+</div>
+
+<div class="border border-3 rounded-3 p-3 m-3">
+  <h4>ngClass is used to apply some css classes conditionally</h4>
+  <input type="number" [(ngModel)]="num">
+  <div [class.active]="isActive">Active class will be added to this div only if isActive flag is true</div>
+  <button class="btn btn-primary" (click)="isActive=!isActive">Toggle isActive - {{isActive}}</button>
+  <button [ngClass]="['btn', 'mx-2' ,num%2==0 ? 'btn-success' : 'btn-danger']">Click Me</button>
+</div>
+
+<div class="border border-2 p-3 m-2 rounded-2">
+  <h4>Task List</h4>
+
+    <label class="me-2">Filter Tasks:</label>
+    <select class="form-select w-auto d-inline-block" [(ngModel)]="filterStatus">
+      <option value="all">All</option>
+      <option value="completed">Completed</option>
+      <option value="pending">Pending</option>
+    </select>
+
+  <hr />
+
+  @for (t of filteredTasks; track t.id) {
+    <div class="d-flex align-items-center mb-2">
+      <input type="checkbox"
+             class="form-check-input me-2"
+             [checked]="t.completed"
+             (change)="toggleTask(t)" />
+
+      <span [style.textDecoration]="t.completed ? 'line-through' : 'none'">
+        {{ t.title }}
+      </span>
+    </div>
+  } @empty {
+    <p class="text-danger">No tasks found.</p>
+  }
+</div>
+
+    <div>
+<h2>Directive question:Cart</h2>
+<table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Change quantity</th>
+        <th>Quantity</th>
+        <th>Item Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of cartItems; track item.id) {
+
+      <tr>
+        <td>{{item.id}}</td>
+        <td>{{item.name}}</td>
+        <td>{{item.price}}</td>
+        <td><button (click)="increaseqty(item)">increase</button>
+          <button (click)="decreaseqty(item)">decrease</button>
+        </td>
+
+        <td>{{item.qty}}</td>
+        <td>{{item.price * item.qty}}</td>
+      </tr>
+
+      <!-- <h4>{{item.id}}.  {{item.name}}, {{item.price}}, {{item.qty}}</h4> -->
+      }
+    </tbody>
+  </table>
+  <h3>Total Price: {{ gettotalprice() }}</h3>
+</div>

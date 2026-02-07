@@ -1,0 +1,189 @@
+<h3 class="text-center text-danger">Let's Learn Data Binding</h3>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+  <h4>Interpolation & Property Binding</h4>
+
+  <div>User Name is: {{userName}} </div>
+  <div>User Name is: <span [innerText]="userName"></span></div>
+  <div>User Name is: <span bind-innerText="userName"></span></div>
+
+  <img src="{{img_url}}" alt="" width="300" height="300" />
+  <img [src]="img_url" alt="" width="300" height="300" />
+  <img bind-src="img_url" alt="" width="300" height="300" />
+
+  <p class="mt-2">1 way: <input type="text" value="{{userName}}" /></p>
+  <p class="mt-2">1 way: <input type="text" [value]="userName" /></p>
+  <p class="mt-2">1 way: <input type="text" bind-value="userName" /></p>
+  <p class="mt-2">2 way: <input type="text" [(ngModel)]="userName" /></p>
+
+  <div>
+    <button class="btn btn-primary" disabled="{{flag}}">Click Me</button>
+    <button class="btn btn-primary mx-2" [disabled]="flag">Click Me</button>
+    <button class="btn btn-primary" bind-disabled="flag">Click Me</button>
+    <div>Flag:: {{flag}}</div>
+    <button class="btn btn-primary mx-2" (click)="toggleFlag()">Toggle Flag</button>
+    <button class="btn btn-primary mx-2" on-click="toggleFlag()">Toggle Flag</button>
+  </div>
+
+</div>
+<div class="border border-2 rounded-2 p-2 m-2">
+  <h4>Attribute Binding:</h4>
+  <textarea maxLength="{{max_length}}"></textarea>
+  <textarea [maxLength]="max_length" class="mx-2"></textarea>
+  <textarea [attr.maxlength]="max_length" class="mx-2"></textarea>
+  <!-- maxLength is Property, maxlength is attribute -->
+</div>
+<!-- TASK 1 -->
+
+<div class="border border-2 p-2 m-2 rounded-2">
+  <h4> Visibility Toggle</h4>
+
+  <button class="btn btn-primary" (click)="togglePara()">
+    {{viewPara ? 'Hide' : 'Show'}} Toggle Paragraph
+  </button>
+
+   <p [hidden]="!viewPara"> This is a toggled paragraph</p>
+  
+</div>
+
+<div class="border border-2 p-2 m-2 rounded-2">
+
+  <h4>Task 2: Remaining Characters (max 100)</h4>
+
+  <textarea
+    class="form-control"
+    rows="4"
+    [(ngModel)]="textValue1"
+    [attr.maxlength]="maxLimit1"
+    (input)="updateTask2()"
+    placeholder="Type here (max 100 chars)..."
+  ></textarea>
+
+  <div class="mt-2">
+    Remaining characters: <b>{{ remaining1 }}</b>
+  </div>
+</div>
+
+
+<!-- TASK 3 -->
+<div class="border border-2 p-2 m-2 rounded-2">
+  <h4>Task 3: Word Count & Character Count (No max length)</h4>
+
+  <textarea class="form-control" rows="4" [(ngModel)]="textValue2" (input)="updateTask3()"placeholder="Type here (no limit)..."></textarea>
+
+  <div class="mt-2">
+    Characters typed: <b>{{ charCount1 }}</b>
+  </div>
+
+  <div>
+    Words typed: <b>{{ wordCount1 }}</b>
+  </div>
+</div>
+<!-- TASK 4 -->
+<div class="border border-2 p-2 m-2 rounded-2">
+  <h4>Dropdown</h4>
+
+  <select class="form-select" [(ngModel)]="selectedState">
+    <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+  </select>
+
+  <div class="mt-2">
+    Selected State: <b>{{ selectedState }}</b>
+  </div>
+</div>
+<!-- TASK 5 -->
+<div class="border border-2 p-2 m-2 rounded-2">
+  <h4>Toggle Input Type (Text / Password)</h4>
+
+  <input class="form-control" [type]="inputType" />
+
+  <button class="btn btn-warning mt-2" (click)="toggleInputType()">
+    Toggle Input Type
+  </button>
+
+  <div class="mt-2">
+    Current Type: <b>{{ inputType }}</b>
+  </div>
+</div>
+<!-- TASK 6 -->
+<div class="border border-2 p-2 m-2 rounded-2">
+  <h4>Counter Example</h4>
+
+  <div class="mb-2">
+    Current Count: <b>{{ count }}</b>
+  </div>
+
+  <button class="btn btn-success me-2" (click)="increment()">Increment</button>
+  <button class="btn btn-danger me-2" (click)="decrement()">Decrement</button>
+  <button class="btn btn-secondary" (click)="reset()">Reset</button>
+</div>
+<!-- TASK 7 -->
+<div class="border border-2 p-2 m-2 rounded-2">
+  <h4>Temperature Converter (Celsius to Fahrenheit)</h4>
+  <input
+    class="form-control"
+    type="number"
+    [(ngModel)]="celsius"
+    (input)="convertToFahrenheit()"
+    placeholder="Enter temperature in Celsius"
+  />
+
+  <div class="mt-2">
+    Temperature in Fahrenheit: <b>{{ fahrenheit }}</b>
+  </div>
+</div>
+
+<!-- TASK 8 -->
+ <div class="border border-2 p-2 m-2 rounded-2">
+  <h4>Simple Calculator</h4>
+  <input
+    class="form-control mb-2"
+    type="number"
+    [(ngModel)]="num1"
+    placeholder="Enter first number"
+  />
+  <input
+    class="form-control mb-2"
+    type="number"
+    [(ngModel)]="num2"
+    placeholder="Enter second number"
+  />
+  <select class="form-select mb-2" [(ngModel)]="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*"></option>
+    <option value="/">/</option>
+  </select>
+  <button class="btn btn-primary" (click)="calculate()">Calculate</button>
+  <div class="mt-2">
+    Result: <b>{{ result }}</b>
+  </div>
+</div>
+<!--Task 9-->
+<div class="border border-2 p-2 m-2 rounded-2">
+  <h4>Font Size Adjuster</h4>
+  <p [ngStyle]="{ 'font-size.px': fontSize }">
+    This is a sample paragraph. Adjust its font size using the buttons below.
+  </p>
+  <button class="btn btn-success me-2" (click)="increaseFontSize()">
+    Increase Font Size
+  </button>
+  <button class="btn btn-danger" (click)="decreaseFontSize()">
+    Decrease Font Size
+  </button>
+</div>
+<!--Task 10 -->
+<div class="border border-2 p-2 m-2 rounded-2">
+  <select class="form-select" [(ngModel)]="selectedColor">
+  <option value="">-- Select Color --</option>
+  <option value="lightblue">Light Blue</option>
+  <option value="lightgreen">Light Green</option>
+  <option value="lightpink">Light Pink</option>
+  <option value="lightyellow">Light Yellow</option>
+  <option value="lightgray">Light Gray</option>
+</select>
+
+<div class="mt-2 p-4" [ngStyle]="{ 'background-color': selectedColor || 'white' }">
+  This div's background color changes based on your selection.
+</div>
+</div>

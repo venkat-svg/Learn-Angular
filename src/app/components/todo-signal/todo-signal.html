@@ -1,0 +1,41 @@
+<p>todo-signal works!</p>
+
+<h3 class="text-center">Todo List using Signals</h3>
+
+<div class="mb-3">
+    <strong>Total:</strong> {{ todos().length }} |
+    <strong>Completed:</strong> {{ completedTodos().length }} |
+    <strong>Remaining:</strong> {{ remainingTodos().length }}
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @for (todo of todos(); track todo.id) {
+        <tr>
+            <td>{{ todo.id }}</td>
+            <td>{{ todo.title }}</td>
+            <td>
+                {{ todo.isCompleted ? 'Completed' : 'Pending' }}
+            </td>
+            <td>
+                <button class="btn btn-sm btn-warning" (click)="toggleTodo(todo.id)">
+                    Toggle
+                </button>
+
+                <button class="btn btn-sm btn-danger ms-2" (click)="deleteTodo(todo.id)">
+                    Delete
+                </button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

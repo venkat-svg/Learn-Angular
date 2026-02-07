@@ -1,0 +1,19 @@
+<p>employee-subject works!</p>
+
+<div>
+  <h2>Employee List</h2>
+
+  <div>
+    <input type="text" placeholder="Name" [(ngModel)]="newEmployeeName" />
+    <input type="text" placeholder="Position" [(ngModel)]="newEmployeePosition" />
+    <button (click)="addEmployee()">Add Employee</button>
+    <button (click)="clearAll()">Clear All</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let emp of employees$ | async">
+      {{ emp.name }} - {{ emp.position }}
+      <button (click)="deleteEmployee(emp.id)">Delete</button>
+    </li>
+  </ul>
+</div><p>employee-subject works!</p>

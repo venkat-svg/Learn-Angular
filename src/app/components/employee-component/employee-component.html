@@ -1,0 +1,25 @@
+<p>employee-component works!</p>
+
+<select [(ngModel)]="selectedOption" (change)="loadEmployees()">
+  <option value="all">All Employees</option>
+  <option value="male">Male Employees</option>
+  <option value="female">Female Employees</option>
+</select>
+
+<table class="table table-bordered table-striped" cellpadding="8">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Gender</th>
+    <th>Role</th>
+  </tr>
+
+  @for (emp of employees; track emp.id) {
+    <tr>
+      <td>{{ emp.id }}</td>
+      <td>{{ emp.name }}</td>
+      <td>{{ emp.gender }}</td>
+      <td>{{ emp.role }}</td>
+    </tr>
+  }
+</table>

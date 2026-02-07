@@ -1,0 +1,13 @@
+<div class="container p-2">
+  <div class="row">
+    @for(categoryObj of allCategories;track $index){
+      <div class="col">
+        <app-category-item [categoryObj]="categoryObj"></app-category-item>
+      </div>
+       <div class="col">
+      <app-category-item [categoryObj]="categoryObj"></app-category-item>
+    </div>
+    }
+  </div>
+</div>
+<button (click)="allCategories[0]" class="btn btn-primary m-3">Load Categories</button>

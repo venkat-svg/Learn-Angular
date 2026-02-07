@@ -1,0 +1,16 @@
+{
+  "employees": [
+    {
+      "id": "2",
+      "firstName": "Rohit",
+      "lastName": "Sharma",
+      "gender": "male",
+      "sal": 5500,
+      "email": "rohit@gmail.com"
+    },
+    {
+      "sal": 75000,
+      "id": "3"
+    }
+  ]
+}
